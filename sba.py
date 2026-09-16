@@ -23,6 +23,7 @@ while True:
     ha = [True]
     guess_store_set = []
     countprint = -1
+    guess=[]
     while ha[0]:
         ha = [True]
         print("input your guess now")
@@ -32,7 +33,13 @@ while True:
         guess_store_set.append(guess1)
         ha = new_file.start(preset,preB,preG,preR,guess_store_set)
         guess_store_set.append(ha)
+        guess.append(guess1)
         countprint+=1
+        if guess_store_set[countprint][0]:
+            print("NUM|  Guess  |All correct|Half correct")
+            for i in range(countprint,-1,-1):
+                print(f"{i+1}  |",*guess[i],f"|    {guess_store_set[countprint][1]}      |{guess_store_set[countprint][2]}")
+            
 
 
 
