@@ -12,7 +12,7 @@ while True:
     preR = 0
     preB = 0
     preG = 0
-
+    storeprint = []
     for i in range(len(preset)):
         if preset[i] == 1:
             preR += 1
@@ -22,6 +22,7 @@ while True:
             preG += 1
     ha = [True]
     guess_store_set = []
+    countprint = 0
     while ha[0]:
         ha = [True]
         print("input your guess now")
@@ -30,7 +31,8 @@ while True:
         guess1 = input().split()
         guess_store_set.append(guess1)
         ha = new_file.start(preset,preB,preG,preR,guess_store_set)
-        print(ha)
+        guess_store_set.append(ha)
+        
 
 
     print("🥳🥳🥳🥳🥳🥳🥳you did it🎉🎉🎉🎉🎉🎉🎉")
