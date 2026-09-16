@@ -22,7 +22,7 @@ while True:
             preG += 1
     ha = [True]
     guess_store_set = []
-    countprint = 0
+    countprint = -1
     while ha[0]:
         ha = [True]
         print("input your guess now")
@@ -32,7 +32,8 @@ while True:
         guess_store_set.append(guess1)
         ha = new_file.start(preset,preB,preG,preR,guess_store_set)
         guess_store_set.append(ha)
-        
+        countprint+=1
+
 
 
     print("🥳🥳🥳🥳🥳🥳🥳you did it🎉🎉🎉🎉🎉🎉🎉")
