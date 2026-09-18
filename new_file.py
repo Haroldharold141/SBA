@@ -31,7 +31,7 @@ def start(preset,preB,preG,preR,guess_store_set) :
         halfcorrect += preR
     halfcorrect -= allcorrect
     if guess1 == preset:
-        return [False,halfcorrect,allcorrect]
+        return [False,allcorrect,halfcorrect]
     else:
         print("try again")
         print(f"all correct ={allcorrect} half correct = {halfcorrect}")
