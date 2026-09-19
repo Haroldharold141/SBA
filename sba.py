@@ -13,10 +13,9 @@ class Default(WorkerEntrypoint):
             })
 
         if "/process-input" in request.url and request.method == "POST":
-            body = await request.json()
-            user_text = body.get("userInput", "")
 
-            # 1. Setup a text buffer to intercept your print() statements
+
+ 
             old_stdout = sys.stdout
             new_stdout = io.StringIO()
             sys.stdout = new_stdout
@@ -34,7 +33,6 @@ class Default(WorkerEntrypoint):
                 preR = 0
                 preB = 0
                 preG = 0
-                storeprint = []
                 for i in range(len(preset)):
                     if preset[i] == 1:
                         preR += 1
@@ -52,7 +50,8 @@ class Default(WorkerEntrypoint):
                     print("input your guess now")
                     print("eg. R R R R")
                     print("where R = red, B = Blue, G = Green")
-                    guess1 = input().split()
+                    body = await request.json()
+                    guess1 = body.get("userInput", "")
                     guessprint = guess1.copy()
                     guess_store_set.append(guess1)
                     ha = new_file.start(preset,preB,preG,preR,guess_store_set)
