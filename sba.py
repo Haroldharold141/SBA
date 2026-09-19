@@ -40,7 +40,8 @@ def process():
             print("input your guess now")
             print("eg. R R R R")
             print("where R = red, B = Blue, G = Green")
-            guess1 = input().split()
+            data = request.get_json()
+            guess1 = data.get('userInput', '')
             guessprint = guess1.copy()
             guess_store_set.append(guess1)
             ha = new_file.start(preset,preB,preG,preR,guess_store_set)
@@ -55,8 +56,12 @@ def process():
             guess.append(guessprint)
             countprint+=1
             if guess_store_set2[countprint][0]:
-                print("NUM|  Guess  |All  correct|Half correct")
+                printweb = [("NUM|  Guess  |All  correct|Half correct")]
+
                 for i in range(countprint,-1,-1):
-                    print(f"{i+1}  |",*guess[i],f"|     {guess_store_set2[i][1]}      |      {guess_store_set2[i][2]}")
+                    printweb.append(f"{i+1}  |",*guess[i],f"|     {guess_store_set2[i][1]}      |      {guess_store_set2[i][2]}")
+                return jsonify({"status": "success", "result": printweb})
         print("🥳🥳🥳🥳🥳🥳🥳you did it🎉🎉🎉🎉🎉🎉🎉")
         print("now start again!")
+if __name__ == '__main__':
+    app.run(debug=True)

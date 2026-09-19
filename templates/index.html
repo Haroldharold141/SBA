@@ -1,9 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
 <body>
     <div class="box">
         <h1>try flask</h1>
         <p>{{ message }}</p>
     </div>
+	<script>
+        function sendToPython() {
+            const inputField = document.getElementById('userInput');
+            const textValue = inputField.value;
+
+            if (!textValue.trim()) return; 
+
+            const container = document.getElementById('log-container');
+
+            fetch('/process-input', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userInput: textValue })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data.status === 'success') {
+                    inputField.value = ''; 
+                    
+                    // Appends only the clean, raw Python string
+                    const div = document.createElement('div');
+                    div.className = 'log-line';
+                    div.textContent = data.result; 
+                    container.appendChild(div);
+                    
+                    container.scrollTop = container.scrollHeight;
+                }
+            })
+            .catch(err => console.error("Communication error:", err));
+        }
+
+        document.getElementById('userInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') { sendToPython(); }
+        });
+    </script>
 </body>
 </html>
