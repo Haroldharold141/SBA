@@ -24,7 +24,7 @@ class Default(WorkerEntrypoint):
                 import random
                 print("welcome to the game")
                 print("this is Master Mine")
-            while True:
+            if True:
 
                 preset = []
                 for i in range(4):
