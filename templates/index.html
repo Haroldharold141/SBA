@@ -6,8 +6,15 @@
 </head>
 <body>
     <div class="box">
-        <h1>try flask</h1>
-        <p>{{ message }}</p>
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Enter text for Python to process..." autocomplete="off">
+            <button onclick="sendToPython()">Submit</button>
+        </div>
+
+        <p style="font-size: 0.9rem; color: #aaa;">Output Logs:</p>
+        <div id="log-container">
+            <!-- Completely clean start -->
+        </div>
     </div>
 	<script>
         function sendToPython() {
