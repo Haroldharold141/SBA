@@ -12,11 +12,10 @@
         </div>
 
         <p style="font-size: 0.9rem; color: #aaa;">Output Logs:</p>
-        <div id="log-container">
-            <!-- Completely clean start -->
-        </div>
+        <div id="log-container"></div>
     </div>
-	<script>
+
+    <script>
         function sendToPython() {
             const inputField = document.getElementById('userInput');
             const textValue = inputField.value;
@@ -25,6 +24,7 @@
 
             const container = document.getElementById('log-container');
 
+            // Fetches seamlessly from the exact same domain URL path
             fetch('/process-input', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -35,12 +35,10 @@
                 if(data.status === 'success') {
                     inputField.value = ''; 
                     
-                    // Appends only the clean, raw Python string
                     const div = document.createElement('div');
                     div.className = 'log-line';
                     div.textContent = data.result; 
                     container.appendChild(div);
-                    
                     container.scrollTop = container.scrollHeight;
                 }
             })
