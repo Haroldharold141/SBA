@@ -29,7 +29,7 @@ while True:
     while ha[0]:
         ha = [True]
         print("input your guess now")
-        print("eg. R R R R")
+        print("SAMPLE: \033[91mR R R R\033[0m")
         print("where R = red, B = Blue, G = Green")
         guess1 = input().split()
         guessprint = guess1.copy()
