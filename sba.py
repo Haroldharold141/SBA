@@ -4,10 +4,23 @@ if True:
     print("welcome to the game")
     print("this is Master Mine")
     from PrintTable import print_table
+    print("choose how many colour you want for the code!")
 while True:
-
+    custom_indicate = False
+    while not custom_indicate:
+        custom_column = input("Type an integer: ")
+        try:
+            custom_column = int(custom_column)
+            if custom_column < 1:
+                custom_column = "aaa"
+                custom_column = int(custom_column)
+            else:    
+                custom_indicate = True
+        except:
+            print("False input, type again")
+            
     preset = []
-    for i in range(4):
+    for i in range(custom_column):
         #1=Red,2=Green,3=Blue
         preset.append(random.randint(1,3))
     preR = 0
@@ -26,10 +39,13 @@ while True:
     guess_store_set2 = []
     countprint = -1
     guess=[]
+    print_example = ""
+    for i in range(custom_column):
+        print_example = print_example + "R "
     while ha[0]:
         ha = [True]
         print("input your guess now")
-        print("SAMPLE: \033[91mR R R R\033[0m")
+        print("SAMPLE: \033[91m" + print_example + "\033[0m")
         print("where R = red, B = Blue, G = Green")
         guess1 = input().split()
         guessprint = guess1.copy()
