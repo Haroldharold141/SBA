@@ -3,6 +3,7 @@ if True:
     import random
     print("welcome to the game")
     print("this is Master Mine")
+    from PrintTable import print_table
 while True:
 
     preset = []
@@ -37,16 +38,21 @@ while True:
         guess_store_set2.append(ha)
         for i in range(len(guessprint)):
             if guessprint[i] == "R":
-                guessprint[i] = "\033[31mR\033[0m"
+                guessprint[i] = "🔴"
             elif guessprint[i] == "B":
-                guessprint[i] = "\033[34mB\033[0m"
+                guessprint[i] = "🔵"
             elif guessprint[i] == "G":
-                guessprint[i] = "\033[32mG\033[0m"
+                guessprint[i] = "🟢"
         guess.append(guessprint)
         countprint+=1
         if guess_store_set2[countprint][0]:
-            print("NUM|  Guess  |All  correct|Half correct")
-            for i in range(countprint,-1,-1):
-                print(f"{i+1}  |",*guess[i],f"|     {guess_store_set2[i][1]}      |      {guess_store_set2[i][2]}")
+            headers = ["NUM","Guess","All  correct","Half correct"]
+            
+        table_rows = []
+
+        for i in range(countprint, -1, -1):
+            guess_str = " ".join(str(x) for x in guess[i])
+            table_rows.append([i + 1,guess_str,guess_store_set2[i][1],guess_store_set2[i][2]])
+        print_table(headers, table_rows)
     print("🥳🥳🥳🥳🥳🥳🥳you did it🎉🎉🎉🎉🎉🎉🎉")
     print("now start again!")
