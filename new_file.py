@@ -34,5 +34,5 @@ def start(preset,preB,preG,preR,guess_store_set) :
         return [False,allcorrect,halfcorrect]
     else:
         print("try again")
-        print(f"all correct ={allcorrect} half correct = {halfcorrect}")
+        print(f"all correct(correct colour and position) ={allcorrect} \nhalf correct(correct colour in wrong position) = {halfcorrect}")
         return [True,allcorrect,halfcorrect]

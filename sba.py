@@ -4,7 +4,7 @@ if True:
     print("welcome to the game")
     print("this is Master Mine")
     from PrintTable import print_table
-    print("choose how many colour you want for the code!")
+    print("choose how many digits you want for the code!")
 while True:
     custom_indicate = False
     while not custom_indicate:
@@ -47,7 +47,13 @@ while True:
         print("input your guess now")
         print("SAMPLE: \033[91m" + print_example + "\033[0m")
         print("where R = red, B = Blue, G = Green")
-        guess1 = input().split()
+        raw_guess = input().split()
+        if all(item.isalpha() for item in guess1):
+            guess1 = [item.upper() for item in raw_guess]
+        else:
+            print("\033[91mInVaLiD InPuT \033[0m")
+            print("\033[91mINPUT AGIAN \033[0m")
+            guess1 = ["This is punishment"]
         guessprint = guess1.copy()
         guess_store_set.append(guess1)
         ha = new_file.start(preset,preB,preG,preR,guess_store_set)
