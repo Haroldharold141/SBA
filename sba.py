@@ -48,11 +48,11 @@ while True:
         print("SAMPLE: \033[91m" + print_example + "\033[0m")
         print("where R = red, B = Blue, G = Green")
         raw_guess = input().split()
-        if all(item.isalpha() for item in guess1):
+        if all(item.isalpha() for item in raw_guess):
             guess1 = [item.upper() for item in raw_guess]
         else:
-            print("\033[91mInVaLiD InPuT \033[0m")
-            print("\033[91mINPUT AGIAN \033[0m")
+            print("\033[91m▄▖  ▖▖  ▖ ▘▄   ▄▖  ▄▖  ▄▖  \n▐ ▛▌▌▌▀▌▌ ▌▌▌  ▐ ▛▌▙▌▌▌▐   \n▟▖▌▌▚▘█▌▙▖▌▙▘  ▟▖▌▌▌ ▙▌▐   \
+                           \n▄▖▖ ▖▄▖▖▖▄▖  ▄▖▄▖▄▖▄▖▖ ▖   \n▐ ▛▖▌▙▌▌▌▐   ▌▌▌ ▐ ▌▌▛▖▌   \n▟▖▌▝▌▌ ▙▌▐   ▛▌▙▌▟▖▛▌▌▝▌   \033[0m")
             guess1 = ["This is punishment"]
         guessprint = guess1.copy()
         guess_store_set.append(guess1)
