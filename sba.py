@@ -1,80 +1,22 @@
 if True:
     import new_file
     import random
+    from classic_mode import classic_run
     print("welcome to the game")
     print("this is Master Mine")
     from PrintTable import print_table
-    print("choose how many digits you want for the code!")
-while True:
-    custom_indicate = False
-    while not custom_indicate:
-        custom_column = input("Type an integer: ")
-        try:
-            custom_column = int(custom_column)
-            if custom_column < 1:
-                custom_column = "aaa"
-                custom_column = int(custom_column)
-            else:    
-                custom_indicate = True
-        except:
-            print("False input, type again")
-            
-    preset = []
-    for i in range(custom_column):
-        #1=Red,2=Green,3=Blue
-        preset.append(random.randint(1,3))
-    preR = 0
-    preB = 0
-    preG = 0
-    storeprint = []
-    for i in range(len(preset)):
-        if preset[i] == 1:
-            preR += 1
-        elif preset[i] == 3:
-            preB += 1
-        elif preset[i] == 2:
-            preG += 1
-    ha = [True]
-    guess_store_set = []
-    guess_store_set2 = []
-    countprint = -1
-    guess=[]
-    print_example = ""
-    for i in range(custom_column):
-        print_example = print_example + "R "
-    while ha[0]:
-        ha = [True]
-        print("input your guess now")
-        print("SAMPLE: \033[91m" + print_example + "\033[0m")
-        print("where R = red, B = Blue, G = Green")
-        raw_guess = input().split()
-        if all(item.isalpha() for item in raw_guess):
-            guess1 = [item.upper() for item in raw_guess]
-        else:
-            print("\033[91m▄▖  ▖▖  ▖ ▘▄   ▄▖  ▄▖  ▄▖  \n▐ ▛▌▌▌▀▌▌ ▌▌▌  ▐ ▛▌▙▌▌▌▐   \n▟▖▌▌▚▘█▌▙▖▌▙▘  ▟▖▌▌▌ ▙▌▐   \
-                           \n▄▖▖ ▖▄▖▖▖▄▖  ▄▖▄▖▄▖▄▖▖ ▖   \n▐ ▛▖▌▙▌▌▌▐   ▌▌▌ ▐ ▌▌▛▖▌   \n▟▖▌▝▌▌ ▙▌▐   ▛▌▙▌▟▖▛▌▌▝▌   \033[0m")
-            guess1 = ["This is punishment"]
-        guessprint = guess1.copy()
-        guess_store_set.append(guess1)
-        ha = new_file.start(preset,preB,preG,preR,guess_store_set)
-        guess_store_set2.append(ha)
-        for i in range(len(guessprint)):
-            if guessprint[i] == "R":
-                guessprint[i] = "🔴"
-            elif guessprint[i] == "B":
-                guessprint[i] = "🔵"
-            elif guessprint[i] == "G":
-                guessprint[i] = "🟢"
-        guess.append(guessprint)
-        countprint+=1
-        if guess_store_set2[countprint][0]:
-            headers = ["NUM","Guess","All  correct","Half correct"]
-            
-        table_rows = []
+    custom_mode = False
 
-        for i in range(countprint, -1, -1):
-            guess_str = " ".join(str(x) for x in guess[i])
-            table_rows.append([i + 1,guess_str,guess_store_set2[i][1],guess_store_set2[i][2]])
-        print_table(headers, table_rows)
-    print("🥳🥳🥳🥳🥳🥳🥳you did it🎉🎉🎉🎉🎉🎉🎉")
-    print("now start again!")
+    cus = True
+    while cus:
+        custom_indicate_input = input("Do you want traditional mastermind?(Y/N):")
+        if custom_indicate_input == "Y":
+            cus = False
+        elif custom_indicate_input == "N":
+            cus = False
+            custom_mode = True
+            print("Game over")
+        else:
+            print("wrong input") 
+while not custom_mode:
+    classic_run()
