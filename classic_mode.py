@@ -74,8 +74,8 @@ def classic_run(colourblind):
                 guessprint[i] = printG
         guess.append(guessprint)
         countprint+=1
-        if guess_store_set2[countprint][0]:
-            headers = ["NUM","Guess","All  correct","Half correct"]
+
+        headers = ["NUM","Guess","All  correct","Half correct"]
             
         table_rows = []
 
