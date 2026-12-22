@@ -1,6 +1,7 @@
 import unicodedata
 
 def display_width(text):
+    text = str(text).replace("\033[91m", "").replace("\033[0m", "")
     total = 0
     for ch in str(text):
         if unicodedata.east_asian_width(ch) in ("W", "F"): #COUNT THOSE EMOJI AS 2 SPACE

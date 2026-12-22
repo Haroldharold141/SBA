@@ -5,6 +5,7 @@ invalid_input = "\033[91m▄▖  ▖▖  ▖ ▘▄   ▄▖  ▄▖  ▄▖  \n
                            \n▄▖▖ ▖▄▖▖▖▄▖  ▄▖▄▖▄▖▄▖▖ ▖   \n▐ ▛▖▌▙▌▌▌▐   ▌▌▌ ▐ ▌▌▛▖▌   \n▟▖▌▝▌▌ ▙▌▐   ▛▌▙▌▟▖▛▌▌▝▌   \033[0m" # this thing can print a big red "invalid input"
 def special_run(colourblind):
     RPS = True
+    RPS_mode = True
     while RPS:
         RPS_indicate = input("Do you want rock paper scissors ingame?(Y/N):")
         if RPS_indicate == "Y":
@@ -68,6 +69,22 @@ def special_run(colourblind):
         raw_guess = input().split()
         if all(item.isalpha() for item in raw_guess):
             guess1 = [item.upper() for item in raw_guess]
+            if RPS_mode:
+                random_RPS = random.randint(1,3)
+                print("Let's play rock paper scissors with cpu!")
+                print("If you lose, your input will be invalid")
+                print("1=rock,2=paper,3=scissors")
+                while True:
+                    RPS_INPUT = input("make your move(1/2/3):")
+                    sample_RPS = ["1", "2", "3"]
+                    if RPS_INPUT in sample_RPS:
+                        RPS_INPUT = int(RPS_INPUT) 
+                        break
+                    else:
+                        print(invalid_input)
+                if RPS_INPUT == random_RPS + 1 or (random_RPS == 3 and RPS_INPUT == 1):
+                    guess1 = ["\033[91mSo sorry you lost\033[0m"]
+
         else:
             print(invalid_input)  # this thing can print a big red "invalid input"
             guess1 = ["This is punishment"]
