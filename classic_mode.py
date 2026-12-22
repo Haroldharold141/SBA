@@ -1,7 +1,18 @@
 import new_file
 import random
 from PrintTable import print_table
-def classic_run():
+invalid_input = "\033[91m▄▖  ▖▖  ▖ ▘▄   ▄▖  ▄▖  ▄▖  \n▐ ▛▌▌▌▀▌▌ ▌▌▌  ▐ ▛▌▙▌▌▌▐   \n▟▖▌▌▚▘█▌▙▖▌▙▘  ▟▖▌▌▌ ▙▌▐   \
+                           \n▄▖▖ ▖▄▖▖▖▄▖  ▄▖▄▖▄▖▄▖▖ ▖   \n▐ ▛▖▌▙▌▌▌▐   ▌▌▌ ▐ ▌▌▛▖▌   \n▟▖▌▝▌▌ ▙▌▐   ▛▌▙▌▟▖▛▌▌▝▌   \033[0m" # this thing can print a big red "invalid input"
+def classic_run(colourblind):
+    if colourblind:
+        printR = "R"
+        printG = "G"
+        printB = "B"
+    else:
+        printR = "🔴"
+        printG = "🟢"
+        printB = "🔵"
+    
     custom_indicate = False
     print("choose how many digits you want for the code!")
 
@@ -14,7 +25,7 @@ def classic_run():
             else:    
                 custom_indicate = True
         except:
-            print("False input, type again")
+            print(invalid_input)
             
     preset = []
     for i in range(custom_column):
@@ -48,8 +59,7 @@ def classic_run():
         if all(item.isalpha() for item in raw_guess):
             guess1 = [item.upper() for item in raw_guess]
         else:
-            print("\033[91m▄▖  ▖▖  ▖ ▘▄   ▄▖  ▄▖  ▄▖  \n▐ ▛▌▌▌▀▌▌ ▌▌▌  ▐ ▛▌▙▌▌▌▐   \n▟▖▌▌▚▘█▌▙▖▌▙▘  ▟▖▌▌▌ ▙▌▐   \
-                           \n▄▖▖ ▖▄▖▖▖▄▖  ▄▖▄▖▄▖▄▖▖ ▖   \n▐ ▛▖▌▙▌▌▌▐   ▌▌▌ ▐ ▌▌▛▖▌   \n▟▖▌▝▌▌ ▙▌▐   ▛▌▙▌▟▖▛▌▌▝▌   \033[0m")
+            print(invalid_input)  # this thing can print a big red "invalid input"
             guess1 = ["This is punishment"]
         guessprint = guess1.copy()
         guess_store_set.append(guess1)
@@ -57,11 +67,11 @@ def classic_run():
         guess_store_set2.append(ha)
         for i in range(len(guessprint)):
             if guessprint[i] == "R":
-                guessprint[i] = "🔴"
+                guessprint[i] = printR
             elif guessprint[i] == "B":
-                guessprint[i] = "🔵"
+                guessprint[i] = printB
             elif guessprint[i] == "G":
-                guessprint[i] = "🟢"
+                guessprint[i] = printG
         guess.append(guessprint)
         countprint+=1
         if guess_store_set2[countprint][0]:
