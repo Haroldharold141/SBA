@@ -13,6 +13,7 @@ def special_run(colourblind):
             RPS_mode = True
         elif RPS_indicate == "N":
             RPS = False
+            RPS_mode = False
         else:
             print(invalid_input)
     if colourblind:
