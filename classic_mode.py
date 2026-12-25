@@ -60,7 +60,7 @@ def classic_run(colourblind):
         print("SAMPLE: \033[91m" + print_example + "\033[0m")
         print("where R = red, B = Blue, G = Green")
         raw_guess = input().split()
-        if all(item.isalpha() for item in raw_guess):
+        if all(item.isalpha() for item in raw_guess) and len(raw_guess) <= len(preset):
             guess1 = [item.upper() for item in raw_guess]
         else:
             print(invalid_input)  # this thing can print a big red "invalid input"
