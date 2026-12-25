@@ -60,7 +60,11 @@ def special_run(colourblind):
     countprint = -1
     guess=[]
     print_example = ""
-    for i in range(custom_column):
+    if custom_column >= 10000:
+        custom_column_display = 10000
+    else:
+        custom_column_display = custom_column
+    for i in range(custom_column_display):
         print_example = print_example + "R "
     while ha[0]:
         ha = [True]
